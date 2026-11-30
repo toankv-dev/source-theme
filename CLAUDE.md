@@ -38,7 +38,10 @@ Handlebars storefront themes for the Adlux platform (schema v2: `layout/theme.hb
   This is their source: edit here (bump `metadata.version` in `SKILL.md`), then install / update a shopdy-promax
   checkout with `node tools/install-shopdy-skill.js <shopdy-promax dir>` (keeps its `_work/` and `.env`). Never edit
   only the installed copy.
-- `.claude/` — this repo's own skills `new-theme`, `theme-from-link`, `theme-edit`, `update-base` (committed). Everything else
+- `.env` (git-ignored; names in `.env.example`) — the shopdy admin accounts (staging, production, local) the
+  `product-clone` skill signs in with. The user fills it in; never print or commit it.
+- `.claude/` — this repo's own skills `new-theme`, `theme-from-link`, `theme-edit`, `update-base`, `product-clone`
+  (committed; `product-clone` has Python scripts + pytest tests: `cd .claude/skills/product-clone && python -m pytest -q`). Everything else
   there (the other skills, `agents/`, `commands/`, `references/`) is a junction into an
   [agent-skills](https://github.com/addyosmani/agent-skills) checkout (`D:\agent-skills`): engineering skills from
   spec to ship, the `/spec` `/plan` `/build` `/test` `/review` `/code-simplify` `/ship` `/webperf` commands,
@@ -54,6 +57,9 @@ Handlebars storefront themes for the Adlux platform (schema v2: `layout/theme.hb
   exactly, deliver a zip.
 - A change to a theme that exists (fix, restyle, feature, a part like another page, an admin how-to, work that also
   needs shopdy code) → follow the `theme-edit` skill (`.claude/skills/theme-edit/SKILL.md`): one request per session.
+- A competitor product link + a store to add it to → follow the `product-clone` skill
+  (`.claude/skills/product-clone/SKILL.md`): staging unless the user says production; the store's own way of selling
+  (bundle / badge) decides the page; jobs in `downloads/product-clone/`.
 - A theme zip given to improve the base → follow the `update-base` skill (`.claude/skills/update-base/SKILL.md`):
   absorb platform behaviour always and recurring sections/settings, bump the version, log it in
   `base-theme/CHANGELOG.md`, sync core files into `themes/*`.

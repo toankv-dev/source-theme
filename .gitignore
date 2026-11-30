@@ -8,6 +8,12 @@ themes/*/_work/
 reference/*/_inspect.json
 reference/*/_base-update.md
 tools/node_modules/
+__pycache__/
+.pytest_cache/
+
+# Shopdy accounts (production / staging / local) for the product-clone skill: never committed.
+# The variable names are in .env.example.
+.env
 
 # >>> agent-skills links
 # Written by tools/link-agent-skills.js: junctions into the agent-skills checkout, local to each machine.

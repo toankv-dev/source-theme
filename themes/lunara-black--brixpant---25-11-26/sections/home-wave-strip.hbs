@@ -1,0 +1,2 @@
+{{!-- Wave strip - schema v2 section (sections/home-wave-strip.schema.json), home page only. --}}
+{{#if (eq section.settings.visibility "always")}}{{> lu-home-strip}}{{else}}{{#unless (eq settings.hf_strip_show false)}}{{> lu-home-strip}}{{else}}{{#if __designMode}}{{> lu-home-hidden}}{{/if}}{{/unless}}{{/if}}

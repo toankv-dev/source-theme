@@ -1,0 +1,17 @@
+{{!-- Colour variables from Theme settings > Colors (a store's own Store colors included: the platform lays them
+      over settings). Printed by gs-head (<head>) and by the header: the platform's own pages (contact, order list,
+      tracking result...) render only the header/footer, so without the second copy their footer and buttons fell
+      back to the CSS default black. Same values both times on a full page. --}}
+{{!-- Mau chu dao (Theme settings > Colors > Primary). Engine khong co helper doi mau -> script nho trong head (chay truoc
+      khi ve body) dat bien RGB ma CSS Shrine dung: rgb(var(--color-base-accent-1)). Mac dinh #000000 (CSS cung san). --}}
+<script data-lu-colors="{{settings.primary}}|{{settings.primary_text}}|{{settings.footer_bg}}|{{settings.footer_text}}">(function(){try{
+var d=document.currentScript.getAttribute('data-lu-colors').split('|'),r=document.documentElement.style;
+function rgb(h){h=String(h||'').trim().replace('#','');if(h.length===3)h=h.replace(/./g,'$&$&');if(!/^[0-9a-f]{6}$/i.test(h))return null;
+return [parseInt(h.substr(0,2),16),parseInt(h.substr(2,2),16),parseInt(h.substr(4,2),16)].join(', ');}
+var p=rgb(d[0]);if(p){r.setProperty('--color-base-accent-1',p);r.setProperty('--color-base-accent-2',p);r.setProperty('--lu-primary','#'+d[0].trim().replace('#',''));
+r.setProperty('--gradient-base-accent-1','#'+d[0].trim().replace('#',''));r.setProperty('--gradient-base-accent-2','#'+d[0].trim().replace('#',''));}
+var t=rgb(d[1]);if(t){r.setProperty('--color-base-solid-button-labels',t);r.setProperty('--lu-primary-text','#'+d[1].trim().replace('#',''));}
+var f=rgb(d[2]);if(f)r.setProperty('--lu-footer-rgb',f);
+var ft=rgb(d[3]);if(ft)r.setProperty('--lu-footer-text-rgb',ft);
+var fc=(f||p||'').split(', ').map(Number);if(fc.length===3&&(Math.max.apply(0,fc)-Math.min.apply(0,fc)>24||Math.max.apply(0,fc)>80))document.documentElement.classList.add('lu-no-finish');
+}catch(e){}})();</script>

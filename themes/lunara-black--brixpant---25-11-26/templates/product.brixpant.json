@@ -1,0 +1,168 @@
+{
+  "name": "Brixpant starter (compression tank)",
+  "description": "The page every new product starts from (brixpant.com/compression-tank): benefits list, callout box, size finder, Kaching packs, guarantee, videos, details, before / after, feature grid, reviews, FAQ. {product.title} and {store-name} are filled in per page.",
+  "sections": {
+    "product": {
+      "type": "product",
+      "settings": {},
+      "blocks": {
+        "rating-peln": {
+          "type": "rating",
+          "settings": {}
+        },
+        "title-tz9m": {
+          "type": "title",
+          "settings": {}
+        },
+        "custom-html-qhnv": {
+          "type": "custom-html",
+          "settings": {
+            "css": ".product-line {\n  width: 100%;\n    height: 1px;\n    background: #e5e7eb;\n    margin: 12px 0;\n    display: block !important;\n}",
+            "html": "<div class=\"product-line\"></div>"
+          }
+        },
+        "benefits-z92t": {
+          "type": "benefits",
+          "settings": {
+            "columns": "2",
+            "icon_size": 30,
+            "text_color": "#111111",
+            "icon_1": "https://cdn.brixpant.com/uploads/media/719ea446-f511-4ea6-8b66-422c50a743fe/6243de1a-e562-46e7-8dd9-a1ddd7325d46/1c6458c6ff1bf148.webp",
+            "text_1": "Crushes Dad Bod",
+            "icon_2": "https://cdn.brixpant.com/uploads/media/719ea446-f511-4ea6-8b66-422c50a743fe/6243de1a-e562-46e7-8dd9-a1ddd7325d46/a22aa0c82fc8df44.webp",
+            "text_2": "Accelerates Weight Loss",
+            "icon_3": "https://cdn.brixpant.com/uploads/media/719ea446-f511-4ea6-8b66-422c50a743fe/6243de1a-e562-46e7-8dd9-a1ddd7325d46/11579a98b7d3c12d.webp",
+            "text_3": "Flattens Man Boobs",
+            "icon_4": "https://cdn.brixpant.com/uploads/media/719ea446-f511-4ea6-8b66-422c50a743fe/6243de1a-e562-46e7-8dd9-a1ddd7325d46/82787f22bfa2fd08.webp",
+            "text_4": "Erases Love Handles",
+            "text_5": "",
+            "text_6": ""
+          }
+        },
+        "custom-html-6jr1": {
+          "type": "custom-html",
+          "settings": {
+            "css": ".product-line {\n  width: 100%;\n    height: 1px;\n    background: #e5e7eb;\n    margin: 12px 0;\n    display: block !important;\n}\n\n/* trust line on phones (was in the benefits' custom HTML) */\n@media (max-width: 749px) {\n    .pdg-trust {\n        font-size: 1.2rem !important;\n        gap: 6px 8px;\n    }\n}",
+            "html": "<div class=\"product-line\"></div>"
+          }
+        },
+        "callout-7psv": {
+          "type": "callout",
+          "settings": {
+            "image": "https://cdn.shopify.com/s/files/1/0815/8186/7193/files/shapemen-honeycomb-zoom.png?v=1787923696",
+            "image_alt": "Medical-grade ionic compression honeycomb knit",
+            "heading": "Medical-Grade Ionic Compression®",
+            "text": "Holds you in and cues you upright the moment it’s on. Invisible under any shirt.",
+            "bg": "#ececec",
+            "border": "#c9c9c9",
+            "heading_color": "#000000",
+            "text_color": "#121212"
+          }
+        },
+        "size_finder-dnff": {
+          "type": "size_finder",
+          "settings": {}
+        },
+        "kaching-70sf": {
+          "type": "kaching",
+          "settings": {
+            "heading": "93% have already claimed this offer - Ends today",
+            "pack1_title": "SINGLE",
+            "pack2_badge": "BEST SELLER",
+            "pack3_badge": "BEST VALUE"
+          }
+        },
+        "buy_buttons-8igd": {
+          "type": "buy_buttons",
+          "settings": {}
+        },
+        "payment_badges-2dr2": {
+          "type": "payment_badges",
+          "settings": {}
+        },
+        "custom-html-f5yb": {
+          "type": "custom-html",
+          "settings": {
+            "css": "\n.np-guarantee {\n  margin: 16px 0;\n}\n\n.np-guarantee__inner {\n  display: flex;\n  align-items: center;\n  gap: 14px;\n  padding: 12px 16px;\n  background: #efefef;\n  border: 1px dashed #555;\n  border-radius: 8px;\n}\n\n.np-guarantee__seal {\n  flex: 0 0 auto;\n}\n\n.np-guarantee__badge {\n  display: block;\n  width: 48px;\n  height: 48px;\n  object-fit: contain;\n}\n\n.np-guarantee__text {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 4px 8px;\n  min-width: 0;\n}\n\n.np-guarantee__text h3 {\n  margin: 0;\n  font-family: 'Poppins', sans-serif;\n  font-size: 15px;\n  font-weight: 700;\n  line-height: 1.3;\n  color: #000;\n}\n\n.np-guarantee__text p {\n  margin: 0;\n  font-size: 13px;\n  line-height: 1.3;\n  color: #121212;\n}\n\n@media (max-width: 749px) {\n  .np-guarantee__inner {\n    gap: 10px;\n    padding: 10px 12px;\n  }\n\n  .np-guarantee__badge {\n    width: 40px;\n    height: 40px;\n  }\n\n  .np-guarantee__text {\n    gap: 3px 6px;\n  }\n\n  .np-guarantee__text h3 {\n    font-size: 13px;\n  }\n\n  .np-guarantee__text p {\n    font-size: 11px;\n  }\n}\n\n/* Guarantee shine effect */\n.np-guarantee {\n  position: relative;\n  overflow: hidden;\n  isolation: isolate;\n}\n\n.np-guarantee::after {\n  content: \"\";\n  position: absolute;\n  top: 0;\n  left: -100%;\n  width: 55%;\n  height: 100%;\n  background: linear-gradient(\n    90deg,\n    rgba(212, 175, 55, 0) 0%,\n    rgba(212, 175, 55, 0.38) 38%,\n    rgba(255, 241, 196, 0.9) 50%,\n    rgba(212, 175, 55, 0.38) 62%,\n    rgba(212, 175, 55, 0) 100%\n  );\n  transform: skewX(-20deg);\n  animation: npg-shine 6s ease-in-out infinite;\n  pointer-events: none;\n  z-index: 2;\n}\n\n@keyframes npg-shine {\n  0%, 65% {\n    left: -100%;\n  }\n  100% {\n    left: 150%;\n  }\n}",
+            "html": "<div class=\"np-guarantee\">\n  <div class=\"np-guarantee__inner\">\n    <div class=\"np-guarantee__seal\">\n      <img src=\"https://cdn.shopify.com/s/files/1/0974/5540/7432/files/45_Day_Money_Back_Guarantee.webp?v=1787571463&width=200\" alt=\"45-Day Money Back Guarantee\" class=\"np-guarantee__badge\" width=\"200\" height=\"200\" loading=\"lazy\" decoding=\"async\">\n    </div>\n    <div class=\"np-guarantee__text\">\n      <h3>45-Day Money Back Guarantee</h3>\n      <p>Less than 1% of customers have used our Money Back Guarantee</p>\n    </div>\n  </div>\n</div>"
+          }
+        },
+        "media_slider-60z8": {
+          "type": "media_slider",
+          "settings": {
+            "media_1": "https://cdn.brixpant.com/uploads/media/719ea446-f511-4ea6-8b66-422c50a743fe/6243de1a-e562-46e7-8dd9-a1ddd7325d46/a7897e5c326bedea.mp4",
+            "media_2": "https://cdn.brixpant.com/uploads/media/719ea446-f511-4ea6-8b66-422c50a743fe/6243de1a-e562-46e7-8dd9-a1ddd7325d46/7a934a1d4b5d58ea.mp4",
+            "media_3": "https://cdn.brixpant.com/uploads/media/719ea446-f511-4ea6-8b66-422c50a743fe/6243de1a-e562-46e7-8dd9-a1ddd7325d46/4da09e839a7f8ecc.mp4",
+            "per_view_mobile": "3"
+          }
+        },
+        "custom-html-q7vr": {
+          "type": "custom-html",
+          "settings": {
+            "html": "<img src=\"https://cdn.brixpant.com/uploads/media/719ea446-f511-4ea6-8b66-422c50a743fe/6243de1a-e562-46e7-8dd9-a1ddd7325d46/418bae9db8285d06.webp\" loading=\"lazy\" fetchpriority=\"low\" alt=\"\" width=\"100%\" style=\"--aspect:auto;--aspect-tablet:auto;--aspect-mobile:auto;--objf:cover;--w:100%;--w-tablet:100%;--w-mobile:100%;--h:auto;--h-tablet:auto;--h-mobile:auto;--b:none;--bc:#000000;--bw:1px 1px 1px 1px;--radiusType:none;--shadow:none\" class=\"gp-inline-block gp-w-full gp-max-w-full\">"
+          }
+        },
+        "faq-f54t": {
+          "type": "faq",
+          "settings": {
+            "q_1": "Product Details",
+            "a_1": "<div style=\"color:#111;font-size:16px;line-height:1.5;\"><p style=\"margin:0 0 4px;\"><strong>Fabric:</strong> 80% nylon, 20% spandex</p><p style=\"margin:0 0 4px;\"><strong>Available Colors:</strong> Black, White, Grey</p><p style=\"margin:0;\"><strong>Type:</strong> Compression Shaping Tank with Posture Support</p><div style=\"margin-top:32px;\"><p style=\"margin:0 0 4px;\">- Restores daily confidence and drive</p><p style=\"margin:0 0 4px;\">- Supports weight management goals</p><p style=\"margin:0;\">- Minimizes chest fat appearance</p></div></div>",
+            "q_2": "Size & Fit",
+            "a_2": "<div style=\"color:#111;font-size:16px;line-height:1.5;\"><p style=\"margin:0 0 12px;\"><strong>Perfect Fit Guarantee.</strong> We're confident you'll love the fit. The {store-name} is designed with advanced ionic compression zones and a no-roll waistband for maximum comfort and all-day wear.</p><p style=\"margin:0;\">A sizing guide is available in the product images. If you're between sizes, we recommend sizing up for optimal comfort.</p></div>",
+            "q_3": "Washing Guidelines",
+            "a_3": "<div style=\"color:#111;font-size:16px;line-height:1.5;\"><p style=\"margin:0;\">Wash on a gentle cold cycle to protect the material and keep compression performance intact.</p></div>",
+            "q_4": "Hassle-Free Returns & Exchanges",
+            "a_4": "<p>Returns are free within 30 days when you choose store credit. If you’d prefer a refund to your original payment method, a small shipping fee applies, depending on your location. Items must be returned in their original condition, with all tags and liners still attached.</p>"
+          }
+        }
+      },
+      "blockOrder": [
+        "rating-peln",
+        "title-tz9m",
+        "custom-html-qhnv",
+        "benefits-z92t",
+        "custom-html-6jr1",
+        "callout-7psv",
+        "size_finder-dnff",
+        "kaching-70sf",
+        "buy_buttons-8igd",
+        "payment_badges-2dr2",
+        "custom-html-f5yb",
+        "media_slider-60z8",
+        "custom-html-q7vr",
+        "faq-f54t"
+      ]
+    },
+    "before-after-yxfq": {
+      "type": "before-after",
+      "settings": {
+        "after_image": "https://cdn.brixpant.com/uploads/media/719ea446-f511-4ea6-8b66-422c50a743fe/627665ac-ff4a-48c2-b34b-0a9cc90d2c9b/d92a2677bba64d2a.webp",
+        "before_image": "https://cdn.brixpant.com/uploads/media/719ea446-f511-4ea6-8b66-422c50a743fe/627665ac-ff4a-48c2-b34b-0a9cc90d2c9b/e77ae0b4f9b4fae2.webp",
+        "body": "<p>If you want your clothes to fit better and feel more supported throughout the day, <strong>{store-name}</strong> was made for you.</p><p>Built with <strong>{product.title}</strong>, it delivers a snug, supportive fit that smooths your silhouette and offers all-day comfort. The result: a sharper look, better posture awareness, and the kind of self-assurance that comes from feeling good in what you wear.</p>"
+      }
+    },
+    "custom-html-f77b": {
+      "type": "custom-html",
+      "settings": {
+        "css": "@import url('https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@700&family=Montserrat:wght@400;700&display=swap');\n.evh-feat{background:#f7f7f7;padding:24px 16px 50px}\n.evh-feat__in{max-width:1200px;margin:0 auto;text-align:center}\n.evh-feat__h{margin:24px 0 32px;font-family:'Archivo Narrow',sans-serif;font-weight:700;font-size:35px;line-height:1.2;color:#000}\n.evh-feat__grid{display:grid;grid-template-columns:1fr minmax(0,380px) 1fr;gap:16px;align-items:center;margin-bottom:30px}\n.evh-feat__col{list-style:none;margin:0;padding:0;display:grid;gap:16px}\n.evh-feat__col li{display:flex;flex-direction:column;align-items:center;gap:8px;padding:5px}\n.evh-feat__col img{width:100px;height:100px;object-fit:contain}\n.evh-feat__col span{font-family:'Montserrat',sans-serif;font-size:18px;line-height:1.8;color:#131313}\n.evh-feat__img img{display:block;width:100%;height:auto}\n.evh-feat__btn{display:inline-flex;align-items:center;justify-content:center;width:100%;max-width:440px;min-height:48px;padding:12px 32px;border:none;border-radius:40px;background:#000;color:#fff;font-weight:700;font-size:15px;letter-spacing:.5px;text-transform:uppercase;text-decoration:none;cursor:pointer;box-shadow:0 2px 8px #00000024;transition:transform .2s ease,box-shadow .2s ease}\n.evh-feat__btn:hover{color:#fff;transform:translateY(-2px);box-shadow:0 4px 12px #00000033}\n.evh-feat__btn:active{transform:translateY(1px)}\n@media (max-width:749px){\n  .evh-feat{padding:16px 16px 40px}\n  .evh-feat__h{font-size:25px;margin:8px 0 20px}\n  .evh-feat__grid{grid-template-columns:1fr 1fr;gap:8px}\n  .evh-feat__img{grid-column:1/-1;order:-1;max-width:320px;margin:0 auto 8px}\n  .evh-feat__col{gap:8px}\n  .evh-feat__col img{width:72px;height:72px}\n  .evh-feat__col span{font-size:14px;line-height:1.5}\n  .evh-feat__btn{max-width:100%;min-height:44px;padding:11px 20px;font-size:14px}\n}\n\n\n@import url('https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@700&display=swap');\n.evh-why{background:#f7f7f7;padding:16px}\n.evh-why__in{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:center}\n.evh-why__h{margin:0;font-family:'Archivo Narrow',sans-serif;font-weight:700;font-size:35px;line-height:1.2;color:#000;text-align:center}\n.evh-why__img img{display:block;width:100%;height:auto}\n@media (max-width:749px){\n  .evh-why{padding:24px 16px}\n  .evh-why__in{grid-template-columns:1fr;gap:16px}\n  .evh-why__h{font-size:25px}\n}",
+        "html": "\n<div class=\"evh-feat\">\n  <div class=\"evh-feat__in\">\n    <h2 class=\"evh-feat__h\">YOUR NEW SECRET WEAPON AGAINST THE BEER BELLY.</h2>\n\n    <div class=\"evh-feat__grid\">\n      <!-- Left icons -->\n      <ul class=\"evh-feat__col\">\n        <li>\n          <img src=\"https://cdn.brixpant.com/uploads/media/719ea446-f511-4ea6-8b66-422c50a743fe/6243de1a-e562-46e7-8dd9-a1ddd7325d46/ded8681174efa2ea.webp\" alt=\"\" loading=\"lazy\">\n          <span>Bye Dad Bod.</span>\n        </li>\n        <li>\n          <img src=\"https://cdn.brixpant.com/uploads/media/719ea446-f511-4ea6-8b66-422c50a743fe/6243de1a-e562-46e7-8dd9-a1ddd7325d46/da7efd68de114d7e.webp\" alt=\"\" loading=\"lazy\">\n          <span>Beer Belly? Gone.</span>\n        </li>\n        <li>\n          <img src=\"https://cdn.brixpant.com/uploads/media/719ea446-f511-4ea6-8b66-422c50a743fe/6243de1a-e562-46e7-8dd9-a1ddd7325d46/7a48147c331e5f0a.webp\" alt=\"\" loading=\"lazy\">\n          <span>Love Handles? Locked.</span>\n        </li>\n      </ul>\n\n      <!-- Main image -->\n      <div class=\"evh-feat__img\">\n        <img src=\"https://cdn.brixpant.com/uploads/media/719ea446-f511-4ea6-8b66-422c50a743fe/6243de1a-e562-46e7-8dd9-a1ddd7325d46/256c63cf68ead7d6.webp\" alt=\"Everheld Compression Tank\" loading=\"lazy\">\n      </div>\n\n      <!-- Right icons -->\n      <ul class=\"evh-feat__col\">\n        <li>\n          <img src=\"https://cdn.brixpant.com/uploads/media/719ea446-f511-4ea6-8b66-422c50a743fe/6243de1a-e562-46e7-8dd9-a1ddd7325d46/27be8b12e27b3001.webp\" alt=\"\" loading=\"lazy\">\n          <span>Man Boobs? Flattened.</span>\n        </li>\n        <li>\n          <img src=\"https://cdn.brixpant.com/uploads/media/719ea446-f511-4ea6-8b66-422c50a743fe/6243de1a-e562-46e7-8dd9-a1ddd7325d46/23feb368b750d031.webp\" alt=\"\" loading=\"lazy\">\n          <span>Invisible. Unstoppable.</span>\n        </li>\n        <li>\n          <img src=\"https://cdn.brixpant.com/uploads/media/719ea446-f511-4ea6-8b66-422c50a743fe/6243de1a-e562-46e7-8dd9-a1ddd7325d46/efcfb0a5db778103.webp\" alt=\"\" loading=\"lazy\">\n          <span>Shirt Fits. Finally.</span>\n        </li>\n      </ul>\n    </div>\n\n    <a href=\"#\" class=\"evh-feat__btn\" data-evh-shop>CLAIM OFFER</a>\n  </div>\n</div>\n\n<div class=\"evh-why\">\n  <div class=\"evh-why__in\">\n    <div class=\"evh-why__img\">\n      <img src=\"https://cdn.brixpant.com/uploads/media/719ea446-f511-4ea6-8b66-422c50a743fe/6243de1a-e562-46e7-8dd9-a1ddd7325d46/ea0e5d9f5b7a933c.webp\" alt=\"Everheld vs regular tank: features comparison\" loading=\"lazy\">\n    </div>\n        <h2 class=\"evh-why__h\">Before and after using {store-name} products</h2>\n  </div>\n</div>\n\n<div class=\"evh-why\">\n  <div class=\"evh-why__in\">\n    <h2 class=\"evh-why__h\">WHY {store-name}?</h2>\n    <div class=\"evh-why__img\">\n      <img src=\"https://cdn.brixpant.com/uploads/media/719ea446-f511-4ea6-8b66-422c50a743fe/6243de1a-e562-46e7-8dd9-a1ddd7325d46/c22650de2e5c0600.webp\" alt=\"Everheld vs regular tank: features comparison\" loading=\"lazy\">\n    </div>\n  </div>\n</div>\n\n",
+        "js": "document.querySelectorAll('[data-evh-shop]').forEach(function(a){\n  a.addEventListener('click',function(e){\n    e.preventDefault();\n    var t=document.getElementById('addToCart')||document.querySelector('[data-lu-kaching]')||document.querySelector('.product__info-container');\n    if(t){t.scrollIntoView({behavior:'smooth',block:'center'})}else{window.scrollTo({top:0,behavior:'smooth'})}\n  });\n});"
+      }
+    },
+    "reviews": {
+      "type": "reviews",
+      "settings": {}
+    },
+    "faq": {
+      "type": "faq",
+      "settings": {}
+    }
+  },
+  "order": [
+    "product",
+    "before-after-yxfq",
+    "custom-html-f77b",
+    "reviews",
+    "faq"
+  ]
+}

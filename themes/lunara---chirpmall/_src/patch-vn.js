@@ -62,23 +62,17 @@ const EDITS = [
     find: 'class="header header--top-center header--mobile-center',
     replace: 'class="header header--middle-center header--mobile-center',
   },
-  // ---- T5: footer in 5 columns (logo + email · Shop By · Information · Customer Service · newsletter) + #111 bottom
-  //      bar; keeps #lu-ft, data-ms-year, #lu-newsletter-email, data-lu-newsletter (the footer script) and everything
-  //      after </footer> (#ms-card-tpl, quick-add modal)
+  // ---- T5b: footer#lu-ft from its open tag to </footer> rewritten from _src/vn-footer.hbs on EVERY run, so a change of
+  //      the .hbs reaches the theme. Since 2026-11-30 = brixpant's footer (Need Help · Info · Customer Care · newsletter,
+  //      payment icons + © centred; was shape-curve's 5 columns + accordion, the one-time T5 is gone). Keeps #lu-ft,
+  //      data-ms-year, #lu-newsletter-email, data-lu-newsletter (the footer script) and everything after </footer>
+  //      (#ms-card-tpl, quick-add modal). Anchor = the open tag without ">" (a plain Lunara copy matches it too).
   {
-    file: 'sections/footer.hbs', done: 'class="ft-shell vn-ft"',
-    start: '<div class="ft-shell">',
-    end: '</footer>',
-    replace: fs.readFileSync(path.join(__dirname, 'vn-footer.hbs'), 'utf8').trim(),
-  },
-  // ---- T5b: the same block rewritten from _src/vn-footer.hbs on EVERY run (T5 only ran once: its done marker is the
-  //      block's first line), so a change of the .hbs reaches the theme (2026-11-26: phone accordion)
-  {
-    file: 'sections/footer.hbs', done: 'class="ft-shell vn-ft"', always: true,
-    start: '<div class="ft-shell vn-ft">',
+    file: 'sections/footer.hbs', done: 'data-adlux-settings-group="Footer"', always: true,
+    start: '<footer id="lu-ft" class="footer lu-ft"',
     end: '</footer>',
     replace: fs.readFileSync(path.join(__dirname, 'vn-footer.hbs'), 'utf8').trim()
-      // without the file's leading {{!-- --}}: it sits above the start anchor, so every run added one more copy (2026-11-27)
+      // without the file's leading {{!-- --}} (a note for this source only; once above the anchor it piled up, 2026-11-27)
       .replace(/^\{\{!--[\s\S]*?--\}\}\s*/, ''),
   },
   // ---- T6: "NN% OFF" badge on every product card (#ms-card-tpl: home catalog + related); theme.js and related.hbs
@@ -87,6 +81,13 @@ const EDITS = [
     file: 'sections/footer.hbs', done: 'class="vn-badge" data-ms-badge',
     find: '<div class="card__inner ratio" style="--ratio-percent: 100.0%;"><div class="card__media">',
     replace: '<div class="card__inner ratio" style="--ratio-percent: 100.0%;"><span class="vn-badge" data-ms-badge><span data-ms-pct></span>% OFF</span><div class="card__media">',
+  },
+  // ---- wave above the footer on its own key vn_footer_wave (default on, build-vn-settings.js): a product page's saved
+  //      settings (shopdy listing bucket, laid over the theme's) kept show_footer_wave: false (user 2026-11-30: no wave there)
+  {
+    file: 'sections/footer.hbs', done: 'settings.vn_footer_wave',
+    find: '{{#unless (eq settings.show_footer_wave false)}}<div class="lu-wave"',
+    replace: '{{#unless (eq settings.vn_footer_wave false)}}<div class="lu-wave"',
   },
   // ---- live fix 1: logo width from Theme settings > Header (vn_logo_width / vn_logo_width_mobile)
   {

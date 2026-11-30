@@ -1,0 +1,28 @@
+{
+  "name": "Home",
+  "description": "Banner, wave strip, products and reviews, as set in Themes > Customize > Home page.",
+  "sections": {
+    "hero": {
+      "type": "home-hero",
+      "settings": {}
+    },
+    "strip": {
+      "type": "home-wave-strip",
+      "settings": {}
+    },
+    "products": {
+      "type": "home-products",
+      "settings": {}
+    },
+    "reviews": {
+      "type": "home-reviews",
+      "settings": {}
+    }
+  },
+  "order": [
+    "hero",
+    "strip",
+    "products",
+    "reviews"
+  ]
+}

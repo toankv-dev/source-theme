@@ -26,7 +26,6 @@ const VALUES = {
   primary_text: '#FFFFFF',     // ADD TO CART text, tokens.json buttons[0].color
   footer_text: '#FFFFFF',      // same band, second colour (links, headings)
   sale: '#e13f3f',             // "40% OFF" card badge, pixel.js capture desktop.png 640,9240 (checkout sale / error too)
-  show_footer_wave: false,     // the original footer is a flat black band
   show_topbar: true,
   topbar_style: 'rotate',      // the original rotates two messages with ‹ › arrows (live desktop.png, y 0-35)
   topbar_text: "FREE SHIPPING OVER $79|Don't Wait, Black Friday Starts Now!", // capture text.txt / tokens.json topbar.text
@@ -54,6 +53,9 @@ const OWN = {
   Colors: [
     { type: 'color', id: 'vn_footer_bg', label: 'Footer background', default: '',
       info: 'Empty = the highlight colour (the theme\'s main colour). The bar under the footer is a darker shade of it.' },
+    // A new key (2026-11-30): product pages keep their own saved settings (the listing's bucket, over the theme's), and
+    // those saved show_footer_wave: false from when the wave was off, so the old key hid it there only.
+    { type: 'checkbox', id: 'vn_footer_wave', label: 'Animated wave above the footer (footer colour)', default: true },
     { type: 'color', id: 'highlight', label: 'Main colour (highlight)', default: '#790236',
       info: 'The theme\'s one colour: buttons and their borders, Add to cart, checkout buttons, size / colour choices, footer, top bar, badges, links. Product sections keep their own highlight setting.' },
   ],
@@ -106,16 +108,29 @@ const OWN = {
       info: 'Use a logo file without empty space around it (trimmed), so the width sets the size of the letters. 220 px ≈ the logo size of tammycharm.com (chirpmall, user 2026-11-28).' },
     { type: 'range', id: 'vn_logo_width_mobile', label: 'Logo width (phone)', min: 80, max: 300, step: 10, unit: 'px', default: 180 },
   ],
+  // Footer texts of themes/lunara-black--brixpant---25-11-26 (user 2026-11-30, the markup patch-vn.js T5b writes), same ids, in the
+  // order they show. The shape-curve footer's vn_footer_logo / vn_ft_* are removed below.
   Footer: [
-    { type: 'image_picker', id: 'vn_footer_logo', label: 'Footer logo', info: 'A light logo for the black footer, about 460 x 120. Empty = the store name in white.' },
-    { type: 'text', id: 'vn_ft_tagline', label: 'Line under the logo', default: 'Feel good in every curve.', info: 'Empty = no line.' },
-    { type: 'text', id: 'vn_ft_shop', label: 'Column 1 title (collections)', default: 'Shop By' },
-    { type: 'text', id: 'vn_ft_info', label: 'Column 2 title (About, Terms, Privacy)', default: 'Information' },
-    { type: 'text', id: 'vn_ft_service', label: 'Column 3 title (Contact, Shipping, Returns, Track)', default: 'Customer Service' },
-    { type: 'text', id: 'vn_ft_news_title', label: 'Newsletter title', default: 'Stay In The Know' },
-    { type: 'text', id: 'vn_ft_news_text', label: 'Newsletter text', default: 'Be the first one to receive new releases, special offers, and more' },
-    { type: 'text', id: 'vn_ft_news_placeholder', label: 'Email field placeholder', default: 'Enter your email' },
-    { type: 'text', id: 'vn_ft_news_button', label: 'Newsletter button', default: 'SUBMIT' },
+    { type: 'text', id: 'footer_help_heading', label: 'Help heading', default: 'Need Help?' },
+    { type: 'text', id: 'footer_help_button', label: 'Help button', default: 'Contact us' },
+    { type: 'text', id: 'footer_email_label', label: 'Email label', default: 'Email:' },
+    { type: 'text', id: 'footer_phone_label', label: 'Phone label', default: 'Phone:' },
+    { type: 'text', id: 'footer_address_label', label: 'Address label', default: 'Address:' },
+    { type: 'text', id: 'footer_info_heading', label: 'Info heading', info: 'Empty = "<your domain> Info".' },
+    { type: 'text', id: 'footer_link_privacy', label: 'Privacy policy link', default: 'Privacy Policy' },
+    { type: 'text', id: 'footer_link_refund', label: 'Refund policy link', default: 'Refund Policy' },
+    { type: 'text', id: 'footer_link_terms', label: 'Terms of service link', default: 'Terms of Service' },
+    { type: 'text', id: 'footer_link_shipping', label: 'Shipping policy link', default: 'Shipping Policy' },
+    { type: 'text', id: 'footer_link_about', label: 'About us link', default: 'About Us' },
+    { type: 'text', id: 'footer_care_heading', label: 'Customer care heading', default: 'Customer Care' },
+    { type: 'text', id: 'footer_link_help', label: 'Help center link', default: 'Help Center' },
+    { type: 'text', id: 'footer_link_track', label: 'Order tracking link', default: 'Track your Order' },
+    { type: 'text', id: 'footer_news_heading', label: 'Newsletter heading', default: 'Subscribe to our emails' },
+    { type: 'text', id: 'footer_news_text', label: 'Newsletter text', default: 'Subscribe to our newsletter for special offers and discounts.' },
+    { type: 'text', id: 'footer_news_placeholder', label: 'Newsletter email placeholder', default: 'Email' },
+    { type: 'text', id: 'footer_news_button', label: 'Newsletter button', default: 'SIGN UP' },
+    { type: 'text', id: 'footer_copyright_text', label: 'After the copyright', default: 'All rights reserved.',
+      info: 'Shown when "Operating company" is empty; with it the line ends "Operated by <company>."' },
   ],
   // "Customers also add …" off (user 2026-11-23). A new key, as a store's saved picks survive a zip update.
   'Cart drawer': [
@@ -126,9 +141,11 @@ const OWN = {
 
 // Lunara's footer_bg is replaced by vn_footer_bg (a saved footer_bg on a store would win over any new default).
 // Lunara's primary is replaced by the highlight everywhere (user 2026-11-19: the whole theme in #790236).
-for (const g of schema) g.settings = (g.settings || []).filter((s) => s.id !== 'footer_bg' && s.id !== 'primary');
-delete data.current.footer_bg;
-delete data.current.primary;
+// The shape-curve footer's logo / texts (vn_footer_logo, vn_ft_*) went with its markup (2026-11-30: brixpant's footer);
+// show_footer_wave → vn_footer_wave (a saved false on product pages hid the wave there).
+const GONE = (id) => id === 'footer_bg' || id === 'primary' || id === 'show_footer_wave' || id === 'vn_footer_logo' || /^vn_ft_/.test(id || '');
+for (const g of schema) g.settings = (g.settings || []).filter((s) => !GONE(s.id));
+for (const id of Object.keys(data.current)) if (GONE(id)) delete data.current[id];
 const cur = data.current;
 const changes = [];
 const set = (id, v) => { if (cur[id] !== v) changes.push(id + ': ' + JSON.stringify(cur[id]) + ' -> ' + JSON.stringify(v)); cur[id] = v; };

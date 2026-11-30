@@ -1,0 +1,57 @@
+{
+  "name": "Home reviews",
+  "tag": "div",
+  "limit": 1,
+  "enabled_on": {
+    "templates": [
+      "index"
+    ]
+  },
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Empty fields use Themes > Customize > Home page."
+    },
+    {
+      "type": "select",
+      "id": "visibility",
+      "label": "Show",
+      "default": "theme",
+      "options": [
+        {
+          "value": "theme",
+          "label": "As in Themes > Customize > Home page"
+        },
+        {
+          "value": "always",
+          "label": "Always"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Small title"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Home reviews",
+      "category": "Home page",
+      "description": "Real reviews of the store's products.",
+      "settings": {
+        "visibility": "always"
+      }
+    }
+  ]
+}

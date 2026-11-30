@@ -81,58 +81,7 @@
    #5e4887 border (→ highlight); bottom bar #111111 (pixel.js capture desktop.png --y 10930-10990), © 14px #d4d4d4.
    Phone (probe-390): headings 14px, columns stacked two by two, taps ≥ 44 px. */
 footer#lu-ft.lu-ft { --ft-bg: var(--vn-footer, var(--vn-hl, #790236)); --ft-fg: rgb(var(--lu-footer-text-rgb, var(--color-base-solid-button-labels))); --vn-ft-soft: color-mix(in srgb, var(--ft-fg) 82%, var(--ft-bg)); }
-#lu-ft .vn-ft { background: var(--ft-bg); color: var(--ft-fg); }
-#lu-ft .vn-ft__main { display: grid; grid-template-columns: 1.25fr 1fr 1fr 1fr 1.5fr; column-gap: 24px; padding: 60px 0; }
-#lu-ft .vn-ft__logo { display: inline-block; color: var(--ft-fg); text-decoration: none; margin-top: 20px; }
-#lu-ft .vn-ft__logo img { display: block; width: auto; max-width: 230px; height: auto; max-height: 60px; object-fit: contain; }
-#lu-ft .vn-ft__name { display: block; font-size: 30px; line-height: 1.2; font-weight: 700; letter-spacing: .01em; color: var(--ft-fg); }
-#lu-ft .vn-ft__tag { margin: 10px 0 0; font-size: 14px; line-height: 20px; color: var(--vn-ft-soft); }
-#lu-ft .vn-ft__mail { display: flex; align-items: center; gap: 16px; margin: 50px 0 0; font-size: 16px; line-height: 18px; color: var(--vn-ft-soft); }
-#lu-ft .vn-ft__mail svg { flex: none; color: var(--ft-fg); }
-#lu-ft .vn-ft__mail a { color: inherit; text-decoration: none; overflow-wrap: anywhere; }
-#lu-ft .vn-ft__h { margin: 0 0 8px; font-family: inherit; font-size: 18px; line-height: 24px; font-weight: 700; letter-spacing: .36px; color: var(--ft-fg); }
-#lu-ft .vn-ft__list { margin: 0; padding: 0; list-style: none; }
-#lu-ft .vn-ft__list a { display: inline-block; font-size: 14px; line-height: 30px; letter-spacing: .28px; color: var(--vn-ft-soft); text-decoration: none; }
-#lu-ft .vn-ft__list a:hover, #lu-ft .vn-ft__mail a:hover { color: var(--ft-fg); text-decoration: underline; }
-#lu-ft .vn-ft__p { margin: 0 0 24px; font-size: 14px; line-height: 20px; letter-spacing: .28px; color: var(--vn-ft-soft); }
-#lu-ft .vn-ft__form { display: flex; gap: 15px; }
-#lu-ft .vn-ft__email { flex: 0 1 200px; min-width: 0; height: 40px; padding: 0 16px; border: 1px solid #fff; border-radius: 0; background: #fff; color: #232323; font: inherit; font-size: 14px; }
-#lu-ft .vn-ft__btn { flex: 0 0 130px; height: 40px; padding: 0 12px; border: 1px solid var(--vn-hl); border-radius: 0; background: var(--vn-hl-07); background-image: var(--vn-grad); color: #111111; font: inherit; font-size: 16px; font-weight: 700; letter-spacing: .32px; text-transform: uppercase; cursor: pointer; }
-#lu-ft .vn-ft__btn:hover { filter: brightness(.96); }
-#lu-ft .vn-ft__btn:disabled { cursor: default; opacity: .8; }
-#lu-ft .vn-ft__bottom { background: color-mix(in srgb, var(--ft-bg) 80%, #000); } /* original: #111 under #000 → a darker shade of the footer */
-#lu-ft .vn-ft__bin { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 62px; padding-top: 10px; padding-bottom: 10px; }
-#lu-ft .vn-ft__copy { margin: 0; font-size: 14px; line-height: 35px; letter-spacing: .28px; color: var(--vn-ft-soft); }
-#lu-ft .vn-ft__copy a { color: inherit; text-decoration: none; }
-#lu-ft .vn-ft__pay { display: flex; flex-wrap: wrap; gap: 14px; margin: 0; padding: 0; justify-content: flex-end; }
-#lu-ft .vn-ft__pay .ft-pay-icon { width: auto; height: 30px; }
-@media screen and (max-width: 989px) {
-  #lu-ft .vn-ft__main { grid-template-columns: 1fr 1fr; row-gap: 32px; padding: 40px 0; }
-  #lu-ft .vn-ft__brand, #lu-ft .vn-ft__news { grid-column: 1 / -1; }
-  #lu-ft .vn-ft__news { order: 1; }
-  #lu-ft .vn-ft__logo { margin-top: 0; }
-  #lu-ft .vn-ft__mail { margin-top: 24px; }
-  #lu-ft .vn-ft__h { font-size: 14px; letter-spacing: .28px; }
-  #lu-ft .vn-ft__list a, #lu-ft .vn-ft__mail a { display: inline-flex; align-items: center; min-height: 44px; }
-  #lu-ft .vn-ft__email { flex: 1 1 auto; height: 44px; font-size: 16px; }
-  #lu-ft .vn-ft__btn { height: 44px; }
-  #lu-ft .vn-ft__bin { flex-direction: column; align-items: flex-start; padding-top: 16px; padding-bottom: 16px; }
-  #lu-ft .vn-ft__pay { justify-content: flex-start; gap: 10px; }
-}
-/* Computers (chirpmall, user 2026-11-28: "the bold texts in one line across, lined up down"): 3 shared rows (subgrid of
-   .vn-ft__main): row 1 = brand name (or logo) + the 4 headings on ONE baseline (was 20 px margin-top on the logo), row 2
-   = the first line under each (tagline, first link, newsletter text) on one baseline, row 3 = the email beside the
-   form (both 40 px). A link list spans rows 2-3; row 3 is 1fr so a long list grows row 3, never row 2. */
-@media screen and (min-width: 990px) {
-  #lu-ft .vn-ft__main { grid-template-rows: auto auto 1fr; row-gap: 0; }
-  #lu-ft .vn-ft__main > * { grid-row: 1 / span 3; display: grid; grid-template-rows: subgrid; align-content: start; }
-  #lu-ft .vn-ft__logo, #lu-ft .vn-ft__h { grid-row: 1; align-self: baseline; justify-self: start; margin: 0 0 8px; }
-  #lu-ft .vn-ft__tag, #lu-ft .vn-ft__p, #lu-ft .vn-ft__list { grid-row: 2; align-self: baseline; }
-  #lu-ft nav.vn-ft__col .vn-ft__list { grid-row: 2 / span 2; }
-  #lu-ft .vn-ft__tag { margin: 0 0 24px; }
-  #lu-ft .vn-ft__mail, #lu-ft .vn-ft__form { grid-row: 3; align-self: start; }
-  #lu-ft .vn-ft__mail { min-height: 40px; margin: 0; }
-}
+div.lu-wave { color: var(--vn-footer, var(--vn-hl, #790236)); } /* the wave above the footer = the footer band colour (its own <style> says --lu-primary; div. beats it) */
 
 /* ---- Product cards, theme-wide (home catalog + related; #ms-card-tpl). Badge and sale price in the main colour since
    2026-11-19 (user: the whole theme in #790236; the original's were red). Measured: "NN% OFF" badge top-right, Inter 12px/700
@@ -246,10 +195,7 @@ footer#lu-ft.lu-ft { --ft-bg: var(--vn-footer, var(--vn-hl, #790236)); --ft-fg: 
 /* ---- Phones (< 750 px; user 2026-11-26, "the mobile layout is not tidy") -------------------------------------------
    Product cards (home grid, /collections): "Add to cart" on one line (letter-spacing 1px made "Legg i handlekurv" wrap),
    44 px tap, compare-at price + review count 12 px; a last row with one card (1 / 3 / 5 products) is centred, a lone
-   card bigger. Footer: the 3 link columns are an accordion (_src/vn-footer.hbs: heading = button.vn-ft__tg, its script
-   adds .vn-ft--acc only on phones; no JS = lists stay open), bottom bar centred with room for the back-to-top button. */
-#lu-ft .vn-ft__tg { all: unset; display: block; }
-#lu-ft .vn-ft__chev { display: none; }
+   card bigger. (Footer: brixpant's, styled in _src/vn-footer.hbs since 2026-11-30.) */
 @media (max-width: 749px) {
   .product-grid { justify-content: center; }
   .product-grid > li:only-child { width: 72%; max-width: 280px; }
@@ -257,24 +203,4 @@ footer#lu-ft.lu-ft { --ft-bg: var(--vn-footer, var(--vn-hl, #790236)); --ft-fg: 
   .product-grid .quick-add__submit .main-atc__label__text { display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .product-grid .card-wrapper .price--on-sale .price-item--regular, .product-grid .lu-card-rating-count { font-size: 12px; } /* base.css sets 1rem (10 px) with 4 classes */
 
-  #lu-ft .vn-ft__main { grid-template-columns: minmax(0, 1fr); row-gap: 0; padding: 32px 0 28px; }
-  #lu-ft .vn-ft__brand { padding-bottom: 20px; }
-  #lu-ft .vn-ft__name { font-size: 26px; }
-  #lu-ft .vn-ft__mail { margin-top: 8px; }
-  #lu-ft nav.vn-ft__col { border-top: 1px solid color-mix(in srgb, var(--ft-fg) 20%, transparent); }
-  #lu-ft nav.vn-ft__col .vn-ft__h { margin: 0; font-size: 15px; }
-  #lu-ft .vn-ft__tg { display: flex; align-items: center; justify-content: space-between; gap: 12px; box-sizing: border-box; width: 100%; min-height: 52px; cursor: pointer; }
-  #lu-ft .vn-ft__tg:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
-  #lu-ft .vn-ft--acc .vn-ft__chev { display: block; flex: none; transition: transform .2s ease; }
-  #lu-ft .vn-ft__col.is-open .vn-ft__chev { transform: rotate(180deg); }
-  #lu-ft .vn-ft--acc nav.vn-ft__col:not(.is-open) .vn-ft__list { display: none; }
-  #lu-ft nav.vn-ft__col .vn-ft__list { padding: 0 0 10px; }
-  #lu-ft .vn-ft__news { padding-top: 24px; border-top: 1px solid color-mix(in srgb, var(--ft-fg) 20%, transparent); }
-  #lu-ft .vn-ft__news .vn-ft__h { margin-bottom: 6px; font-size: 15px; }
-  #lu-ft .vn-ft__p { margin-bottom: 16px; }
-  #lu-ft .vn-ft__btn { flex: 0 0 auto; min-width: 110px; }
-  #lu-ft .vn-ft__bin { align-items: center; gap: 12px; padding-top: 18px; padding-bottom: 76px; text-align: center; }
-  #lu-ft .vn-ft__copy { font-size: 13px; line-height: 20px; }
-  #lu-ft .vn-ft__pay { justify-content: center; gap: 6px; }
-  #lu-ft .vn-ft__pay .ft-pay-icon { height: 22px; }
 }

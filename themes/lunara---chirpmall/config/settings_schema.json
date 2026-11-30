@@ -34,17 +34,17 @@
         "default": "#f7f7f7"
       },
       {
-        "type": "checkbox",
-        "id": "show_footer_wave",
-        "label": "Animated wave above the footer (footer colour)",
-        "default": false
-      },
-      {
         "type": "color",
         "id": "vn_footer_bg",
         "label": "Footer background",
         "default": "",
         "info": "Empty = the highlight colour (the theme's main colour). The bar under the footer is a darker shade of it."
+      },
+      {
+        "type": "checkbox",
+        "id": "vn_footer_wave",
+        "label": "Animated wave above the footer (footer colour)",
+        "default": true
       },
       {
         "type": "color",
@@ -223,59 +223,119 @@
     "name": "Footer",
     "settings": [
       {
-        "type": "image_picker",
-        "id": "vn_footer_logo",
-        "label": "Footer logo",
-        "info": "A light logo for the black footer, about 460 x 120. Empty = the store name in white."
+        "type": "text",
+        "id": "footer_help_heading",
+        "label": "Help heading",
+        "default": "Need Help?"
       },
       {
         "type": "text",
-        "id": "vn_ft_tagline",
-        "label": "Line under the logo",
-        "default": "Feel good in every curve.",
-        "info": "Empty = no line."
+        "id": "footer_help_button",
+        "label": "Help button",
+        "default": "Contact us"
       },
       {
         "type": "text",
-        "id": "vn_ft_shop",
-        "label": "Column 1 title (collections)",
-        "default": "Shop By"
+        "id": "footer_email_label",
+        "label": "Email label",
+        "default": "Email:"
       },
       {
         "type": "text",
-        "id": "vn_ft_info",
-        "label": "Column 2 title (About, Terms, Privacy)",
-        "default": "Information"
+        "id": "footer_phone_label",
+        "label": "Phone label",
+        "default": "Phone:"
       },
       {
         "type": "text",
-        "id": "vn_ft_service",
-        "label": "Column 3 title (Contact, Shipping, Returns, Track)",
-        "default": "Customer Service"
+        "id": "footer_address_label",
+        "label": "Address label",
+        "default": "Address:"
       },
       {
         "type": "text",
-        "id": "vn_ft_news_title",
-        "label": "Newsletter title",
-        "default": "Stay In The Know"
+        "id": "footer_info_heading",
+        "label": "Info heading",
+        "info": "Empty = \"<your domain> Info\"."
       },
       {
         "type": "text",
-        "id": "vn_ft_news_text",
+        "id": "footer_link_privacy",
+        "label": "Privacy policy link",
+        "default": "Privacy Policy"
+      },
+      {
+        "type": "text",
+        "id": "footer_link_refund",
+        "label": "Refund policy link",
+        "default": "Refund Policy"
+      },
+      {
+        "type": "text",
+        "id": "footer_link_terms",
+        "label": "Terms of service link",
+        "default": "Terms of Service"
+      },
+      {
+        "type": "text",
+        "id": "footer_link_shipping",
+        "label": "Shipping policy link",
+        "default": "Shipping Policy"
+      },
+      {
+        "type": "text",
+        "id": "footer_link_about",
+        "label": "About us link",
+        "default": "About Us"
+      },
+      {
+        "type": "text",
+        "id": "footer_care_heading",
+        "label": "Customer care heading",
+        "default": "Customer Care"
+      },
+      {
+        "type": "text",
+        "id": "footer_link_help",
+        "label": "Help center link",
+        "default": "Help Center"
+      },
+      {
+        "type": "text",
+        "id": "footer_link_track",
+        "label": "Order tracking link",
+        "default": "Track your Order"
+      },
+      {
+        "type": "text",
+        "id": "footer_news_heading",
+        "label": "Newsletter heading",
+        "default": "Subscribe to our emails"
+      },
+      {
+        "type": "text",
+        "id": "footer_news_text",
         "label": "Newsletter text",
-        "default": "Be the first one to receive new releases, special offers, and more"
+        "default": "Subscribe to our newsletter for special offers and discounts."
       },
       {
         "type": "text",
-        "id": "vn_ft_news_placeholder",
-        "label": "Email field placeholder",
-        "default": "Enter your email"
+        "id": "footer_news_placeholder",
+        "label": "Newsletter email placeholder",
+        "default": "Email"
       },
       {
         "type": "text",
-        "id": "vn_ft_news_button",
+        "id": "footer_news_button",
         "label": "Newsletter button",
-        "default": "SUBMIT"
+        "default": "SIGN UP"
+      },
+      {
+        "type": "text",
+        "id": "footer_copyright_text",
+        "label": "After the copyright",
+        "default": "All rights reserved.",
+        "info": "Shown when \"Operating company\" is empty; with it the line ends \"Operated by <company>.\""
       }
     ]
   },

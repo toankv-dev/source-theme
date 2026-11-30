@@ -1,0 +1,2 @@
+{{!-- Home reviews - schema v2 section (sections/home-reviews.schema.json), home page only. --}}
+{{#if (eq section.settings.visibility "always")}}{{> lu-home-reviews}}{{else}}{{#unless (eq settings.show_home_reviews false)}}{{> lu-home-reviews}}{{else}}{{#if __designMode}}{{> lu-home-hidden}}{{/if}}{{/unless}}{{/if}}

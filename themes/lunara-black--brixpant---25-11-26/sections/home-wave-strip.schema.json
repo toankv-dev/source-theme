@@ -1,0 +1,103 @@
+{
+  "name": "Wave strip",
+  "tag": "div",
+  "limit": 1,
+  "max_blocks": 12,
+  "enabled_on": {
+    "templates": [
+      "index"
+    ]
+  },
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Empty fields use Themes > Customize > Home page."
+    },
+    {
+      "type": "select",
+      "id": "visibility",
+      "label": "Show",
+      "default": "theme",
+      "options": [
+        {
+          "value": "theme",
+          "label": "As in Themes > Customize > Home page"
+        },
+        {
+          "value": "always",
+          "label": "Always"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "waves",
+      "label": "Waves over the banner",
+      "default": "theme",
+      "options": [
+        {
+          "value": "theme",
+          "label": "As in Themes > Customize > Home page"
+        },
+        {
+          "value": "show",
+          "label": "Show"
+        },
+        {
+          "value": "hide",
+          "label": "Hide"
+        }
+      ]
+    },
+    {
+      "type": "color",
+      "id": "wave_color",
+      "label": "Wave colour"
+    },
+    {
+      "type": "color",
+      "id": "strip_bg",
+      "label": "Strip background"
+    },
+    {
+      "type": "color",
+      "id": "strip_text",
+      "label": "Strip text colour"
+    },
+    {
+      "type": "number",
+      "id": "speed",
+      "label": "Scroll time (seconds per round, bigger = slower)",
+      "min": 5,
+      "max": 200
+    },
+    {
+      "type": "paragraph",
+      "content": "Items: add one block per text. Without blocks the strip shows the texts of Themes > Customize > Home page."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Text",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Free shipping"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Wave strip",
+      "category": "Home page",
+      "description": "A wave and a scrolling strip of short benefits under the banner.",
+      "settings": {
+        "visibility": "always"
+      }
+    }
+  ]
+}

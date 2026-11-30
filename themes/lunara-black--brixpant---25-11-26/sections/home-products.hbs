@@ -1,0 +1,2 @@
+{{!-- Product grid - schema v2 section (sections/home-products.schema.json), home page only. --}}
+{{#if (eq section.settings.visibility "always")}}{{> lu-home-products}}{{else}}{{#unless (eq settings.show_home_products false)}}{{> lu-home-products}}{{else}}{{#if __designMode}}{{> lu-home-hidden}}{{/if}}{{/unless}}{{/if}}

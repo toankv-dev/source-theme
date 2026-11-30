@@ -1,6 +1,6 @@
 # Design map: lunara---chirpmall
 <!-- Written by tools/theme-map.js from the theme's files. Edit only inside the notes blocks at the end; run the tool after every change. -->
-Lunara Chirpmall 2026.11.28.5 · schema v2 · 11 templates · 21 sections · 19 snippets · 6 CSS · 5 JS
+Lunara Chirpmall 2026.11.30.3 · schema v2 · 11 templates · 21 sections · 19 snippets · 6 CSS · 5 JS
 One part in detail: `node tools/theme-map.js themes/lunara---chirpmall --part <id>` (a section, snippet, template or asset file name, `design`, `sources`).
 README.md: Editor (Themes > Customize) L6 · Template "Triple-Zone Drop-Seat Bodysuit" (`templates/product.triple-zone-bodysuit.json`) L27 · Pages L65 · Hooks kept for pixels L69
 
@@ -39,7 +39,7 @@ README.md: Editor (Themes > Customize) L6 · Template "Triple-Zone Drop-Seat Bod
 | cart_checkout_color | #ffffff | Cart drawer › Checkout button text | cart-drawer.hbs |
 CSS variables: --font-body-family: Poppins, sans-serif · --font-body-style: normal · --font-body-weight: 400 · --font-body-weight-bold: 700 · --font-heading-family: Poppins, sans-serif · --font-heading-style: normal · --font-heading-weight: 700 · --font-body-scale: 1 · --font-heading-scale: 1.3 · --font-heading-line-height: .3 · --font-heading-letter-spacing: .06rem · --color-base-text: 18, 18, 18
 Fonts: Poppins 400 700 · Material Symbols Outlined 300
-Breakpoints: 750px ×133 · 749px ×103 · 990px ×30 · 989px ×18 · 768px ×17 · 810px ×9 · 1000px ×8 · 500px ×7
+Breakpoints: 750px ×133 · 749px ×103 · 990px ×29 · 768px ×17 · 989px ×17 · 810px ×9 · 1000px ×8 · 500px ×7
 Every page (theme.json): theme.css, theme.js
 
 ## Templates
@@ -64,7 +64,7 @@ Every page (theme.json): theme.css, theme.js
 | custom-html | 15 | — | — | <style> 0.2 KB | — |
 | faq | 3 (minified) | qa | sc-type | base.css, custom.css, <style> 0.6 KB | build-sc.js (schema) |
 | features | 48 | feature | — | <style> 1.0 KB | — |
-| footer | 99 | — | — | base.css, vn-chrome.css, custom.css, <style> 7.5 KB | patch-vn.js |
+| footer | 86 | — | — | base.css, vn-chrome.css, custom.css, <style> 8.2 KB | patch-vn.js |
 | guarantee | 21 | item | — | <style> 0.6 KB | — |
 | header | 137 | — | — | base.css, vn-chrome.css, custom.css, <style> 6.1 KB | patch-vn.js |
 | image-banner | 23 | — | — | <style> 0.8 KB | — |
@@ -109,7 +109,7 @@ Every page (theme.json): theme.css, theme.js
 - lu-companion.css 1.5 KB · linked by lu-kaching
 - sc-product.css 18 KB · linked by product, sc-pb-highlights, sc-pb-price, sc-pb-ship +1
 - theme.css 0.1 KB · linked by theme.json
-- vn-chrome.css 26 KB · linked by gs-head
+- vn-chrome.css 19 KB · linked by gs-head
 - lu-companion.js 16 KB · linked by lu-kaching
 - lu-gallery.js 3.3 KB minified · linked by index.hbs, product.hbs, theme.hbs
 - lu-pack-msg.js 1.2 KB minified · linked by theme.hbs
@@ -193,9 +193,9 @@ Every page (theme.json): theme.css, theme.js
 - Product cards (`theme.js` `ht()` + `vnEq()`, patched by `_src/patch-vn.js`): one picture box for every card of a list (li > ul), `object-fit: contain` (`.lu-card--fit`, vn-chrome.css), so the whole photo shows and the cards are the same height. Box = Theme settings > Home page > "Product cards: picture shape" (`:root --vn-card-r`, gs-head), on "auto" the shape most photos of the list have (ties: the taller). The list gets `.lu-eqlist` (rows stretch): a price not on sale is 16 px, a sale price 13 px, so a row with both would end 4 px apart. Related products are not `ht()` cards and keep their 4:5 crop.
 - Phone tidy-up (2026.11.26.11): card rules for phones sit at the END of vn-chrome.css (.product-grid = home + /collections, not related). The compare-at price must beat base.css `.grid--2-col-tablet-down .card-wrapper .price--on-sale .price-item--regular` (4 classes, 1rem = 10 px). Labels checked at 360 px in all 7 languages (longest "Lägg i varukorgen" 114 / 116 px).
 - Home reviews swipe row on phones (reviews.hbs, `:host([data-home])` media block at the end of the <style>): theme.js builds as many `.reviewColumn` as `.reviews` has grid columns; a flex list reads "none" = 1 column (order kept) and `.reviewColumn{display:contents}` makes the cards the flex items; its inline min-height needs !important.
-- Footer accordion on phones: markup + toggle script in _src/vn-footer.hbs (patch-vn T5b rewrites it every run); the script adds `.vn-ft--acc` on phones only (no JS = lists open; computers: button tabindex -1, no aria-expanded). Grid = minmax(0,1fr): a plain 1fr took the newsletter form min width (361 px, 1 px sideways scroll).
+- Footer (2026-11-30, user: "like lunara-black--brixpant---25-11-26"): brixpant's markup + base <style> classes (.ft-main / .ft-col-* / .lu-news2), written from _src/vn-footer.hbs by patch-vn T5b (from `<footer id="lu-ft"` to `</footer>`, every run). Colours still come from vn-chrome.css line ~83 (`footer#lu-ft.lu-ft` --ft-bg = Footer background || highlight, beats the base `#lu-ft` rule); brixpant looks black only because its primary is #1f1f1f. Texts = footer_* settings (build-vn-settings.js, brixpant's ids); © line = "Operated by <legal_company_name>" when set, else footer_copyright_text. Phones: links / mails / © link 44 px (brixpant had 10 taps under 44).
+- Footer wave (2026-11-30): key `vn_footer_wave` (Colors, default on; patch-vn edit of footer.hbs), NOT Lunara's show_footer_wave: shopdy lays each product page's own saved settings (listing bucket) over the theme's, and those still held show_footer_wave false = wave on home only. Recipe for any setting that must change on live product pages: a NEW key. Colour = vn-chrome.css `div.lu-wave` (footer band: --vn-footer || --vn-hl), not the wave's <style> (--lu-primary).
 - build-lang.js deletes `_work/lang/<code>` first: stop the preview (`edit-check <that dir> --stop`) and leave that folder in the shell, or EPERM.
-- Footer on computers (chirpmall 2026-11-28, "bold texts in one line, lined up"): vn-chrome.css >= 990 px block after the <= 989 one = `.vn-ft__main` rows `auto auto 1fr`, every column a `subgrid` over the 3 rows; row 1 = `.vn-ft__logo` / `.vn-ft__h` `align-self: baseline` (one baseline), row 2 = tagline / first link / newsletter text on one baseline, row 3 = mail (min-height 40) + form; nav lists span rows 2-3 (row 3 = 1fr takes a long list). A new item in a column = give it its row, or it lands in an implicit row 4.
 - Main product (2026.11.28.5, user): `home_main_product` = type `store_products` (Themes › Customize, picked PER STORE; shopdy swaps the `{storeId: [...]}` value for `[{productId, title, handle, …}]` before the render; the preview does NOT: an empty object = feature off). All edits in `_src/patch-vn.js` "Main product": an inline script after `#ms-products` moves the picks to the front of that JSON (before the deferred theme.js: grid `Ue()`, pill, hidden all-products list all follow); `data-main` on the home `<lu-reviews>` → theme.js `Oe()` fetches only those ids at limit 50 (API max, z.max(50) = 400 above) and the pill script averages them (if they have reviews). Test: compare-copy, put `home_main_product: [{productId: "p4"}]` (an ARRAY) in the copy's settings_data.json, edit-check `--eval` reads `#ms-products` ids + `performance` entries `/api/storefront/reviews?productId=`. A pick missing from `products` = no card moved, reviews still its own.
 <!-- /notes -->
 ### sc-before-after

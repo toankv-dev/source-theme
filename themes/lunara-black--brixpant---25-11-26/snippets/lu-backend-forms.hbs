@@ -1,0 +1,23 @@
+{{!-- Platform pages (/pages/contact = .ct-card, OTP verification = .vf-card) are built by the backend, which borrows only
+      this theme's header, footer and css files; its own inline styles use a system font, square fields and a grey/black
+      button. This restyles those forms like the theme's "Track Your Order" form (Poppins, 6px fields with a dark border,
+      8px Primary-colour button, 7px light card on white). Printed from sections/header.hbs because the header is the
+      theme markup those pages include; every rule is scoped to the two cards, so theme pages are untouched.
+      The backend's logic stays: the button is grey until the input is valid (.is-active = Primary). --}}
+<style>
+body:has(.ct-card),body:has(.vf-card){background:#fff;font-family:var(--font-body-family)}
+.ct-card,.vf-card{border:1px solid #e6e6e6;border-radius:7px;box-shadow:none;font-family:var(--font-body-family);letter-spacing:.06rem;color:rgba(18,18,18,.9)}
+.ct-card :is(h1,p,a,span,input,button,div),.vf-card :is(h1,p,a,span,input,button,div){font-family:var(--font-body-family)!important}
+.ct-title,.vf-title{color:#121212;letter-spacing:0}
+.ct-desc,.vf-desc{color:rgba(18,18,18,.75)}
+.ct-input{height:45px;padding:8px 15px;border:1px solid #121212;border-radius:6px;font-size:16px;letter-spacing:.4px;color:#121212}
+.ct-input:focus{border-color:#121212;box-shadow:0 0 0 1px #121212}
+.ct-input::placeholder{color:rgba(18,18,18,.55)}
+.vf-otp-input{border:1px solid #121212;border-radius:6px;color:#121212}
+.vf-otp-input:focus{border-color:#121212;box-shadow:0 0 0 1px #121212}
+.ct-btn,.vf-btn{height:49px;border-radius:8px;font-size:16px;font-weight:700;letter-spacing:1px}
+.ct-btn.is-active,.ct-btn.is-active:hover,.vf-btn.is-active,.vf-btn.is-active:hover{background:{{#if settings.primary}}{{settings.primary}}{{else}}#1f1f1f{{/if}};color:{{#if settings.primary_text}}{{settings.primary_text}}{{else}}#FFFFFF{{/if}};}
+.ct-btn.is-active:hover,.vf-btn.is-active:hover{opacity:.9}
+.ct-sublink,.vf-alt-link{color:rgba(18,18,18,.75);text-decoration:underline;text-underline-offset:3px}
+.vf-resend-btn{color:#121212}
+</style>

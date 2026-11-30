@@ -1,0 +1,21 @@
+{
+  "name": "Lunara Black",
+  "version": "2026.11.20.9",
+  "author": "Adlux",
+  "engine": "handlebars",
+  "schemaVersion": 2,
+  "entry": "templates/product.hbs",
+  "layout": "layout/theme.hbs",
+  "layouts": {
+    "index": "layout/home.hbs"
+  },
+  "assets": [
+    "assets/css/theme.css",
+    "assets/js/theme.js"
+  ],
+  "description": "Comfort-wear theme (Lunara / Shrine PRO design): sale bar with countdown, banner, product grid and real reviews on the home page; product page with gallery, Kaching-style bundle packs (per-item Color / Size), description, reviews with write-a-review form and FAQ; cart drawer, Products catalog, About / policy pages, order tracking and checkout. Black edition: primary colour #000000 with glossy buttons, editable. Extra product template \"Tredvik – Brixpant bundle\": the Tredvik product page (gallery, 1–4 packs with Color / Size per item, picture + text blocks, steps, comparison, customer quotes, FAQ, reviews) inside Lunara's header, footer and cart drawer. Store colours: a store's own colours (the store's Customize theme > Colors) repaint the Colors group, the top bar, the cart drawer buttons, the home page strip and the Tredvik template. Editable home page: the banner, wave strip, product grid and reviews are sections of templates/index.json, so each store can rearrange its own home and add sections and images (Shopdy: Store settings > Theme > Customize theme). Every part of the frame — top bar (with its height, text size and width), header menu labels, footer texts, cart drawer — can be set per store in Shopdy's store theme editor. One product page can set its own top bar, header (logo left or center, menu on / off) and sticky Buy now bar; the Buy now label fills {{%}} with the live discount. Every product block has its own settings. The top bar's height on computer and phone is its real height, smaller or bigger than its own, the text centred; Shopdy's editor shows the current height and text size until one is set.",
+  "supports": [
+    "product",
+    "home"
+  ]
+}

@@ -2,6 +2,26 @@
 
 Copy of `themes/lunara---vesnacharm` 2026.11.27.3 (user 2026-11-28); its history follows below.
 
+## 2026.11.30.3 — footer wave on product pages too
+### Fixed
+- No wave above the footer on product pages: their saved settings (shopdy keeps one bucket per product page, laid over
+  the theme's) still said show_footer_wave = off. The wave now reads a new setting, Colors › "Animated wave above the
+  footer" (vn_footer_wave, default on); the old key is gone, so no saved value can hide it.
+
+## 2026.11.30.2 — wave above the footer
+### Changed
+- The animated wave above the footer is on again (as brixpant; Colors › "Animated wave above the footer" default on),
+  in the footer band colour (Footer background, empty = main colour), 1 px over the band: no seam.
+
+## 2026.11.30.1 — footer like lunara-black--brixpant---25-11-26
+### Changed
+- Footer = brixpant's: Need Help? (Contact us button, email / phone / address) · <domain> Info (policies) · Customer
+  Care (Help Center, Track your Order) · newsletter (heading, text, email, SIGN UP); payment icons + © centred under a
+  thin line; band 642 px tall at 1440. Band colour unchanged (Colors › Footer background, empty = main colour).
+- Theme settings › Footer: brixpant's texts (footer_help_heading … footer_copyright_text); the old logo / tagline /
+  column titles (vn_footer_logo, vn_ft_*) are gone. © line keeps "Operated by <Operating company>" when it is set.
+- Phones: columns stacked (no accordion), every link 44 px tall. vn-chrome.css: the old footer rules removed (−6.7 KB).
+
 ## 2026.11.28.5 — main product on the home page
 ### Added
 - Theme settings › Home page › **Main product** (pick per store): that product is the first card of the home Products

@@ -1,0 +1,89 @@
+{
+  "name": "Home hero",
+  "tag": "div",
+  "limit": 1,
+  "enabled_on": {
+    "templates": [
+      "index"
+    ]
+  },
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Empty fields use Themes > Customize > Home page."
+    },
+    {
+      "type": "select",
+      "id": "visibility",
+      "label": "Show",
+      "default": "theme",
+      "options": [
+        {
+          "value": "theme",
+          "label": "As in Themes > Customize > Home page"
+        },
+        {
+          "value": "always",
+          "label": "Always"
+        }
+      ]
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image",
+      "info": "Fills the first screen, so the picture is cropped to fit: keep faces and text in the middle (on a 1440 x 900 screen a 2000 x 750 picture loses about 1/8 of its width on each side)."
+    },
+    {
+      "type": "image_picker",
+      "id": "image_mobile",
+      "label": "Image on phones",
+      "info": "Phones show the banner about 1.1 : 1 (340 px tall by default): 1200 x 1000 px works. Empty: the image above, cropped to fit."
+    },
+    {
+      "type": "select",
+      "id": "show_text",
+      "label": "Heading box (heading + button)",
+      "default": "theme",
+      "options": [
+        {
+          "value": "theme",
+          "label": "As in Themes > Customize > Home page"
+        },
+        {
+          "value": "show",
+          "label": "Show"
+        },
+        {
+          "value": "hide",
+          "label": "Hide"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading"
+    },
+    {
+      "type": "text",
+      "id": "button",
+      "label": "Button label"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Button link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Home hero",
+      "category": "Home page",
+      "description": "The big banner at the top of the home page, with a heading box and button.",
+      "settings": {
+        "visibility": "always"
+      }
+    }
+  ]
+}

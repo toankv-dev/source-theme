@@ -1,0 +1,2 @@
+{{!-- The home hero button; `label` is the section's, else the Customize one. --}}
+<div class="banner__buttons"><a href="{{#if section.settings.link}}{{section.settings.link}}{{else}}{{#if settings.home_banner_link}}{{settings.home_banner_link}}{{else}}{{#if @root.products.length}}{{#with (lookup @root.products 0)}}{{url}}{{/with}}{{else}}{{@root.config.homeUrl}}#collection/all{{/if}}{{/if}}{{/if}}" class="button button--primary" {{{editable "button"}}}>{{label}}</a></div>

@@ -4,7 +4,7 @@
   "_src/anim-webp.py": "d48e8334584afd82add1783c8212c4f140d37453",
   "_src/build-lang.js": "be3576f4051aa9f0c24f84075afc556263d931b5",
   "_src/build-sc.js": "4708bf5096f7f6ffe275616b858d0a804d66d50d",
-  "_src/build-vn-settings.js": "434fbe0de5d5384267e49f2737f3a2e7d35a1b4b",
+  "_src/build-vn-settings.js": "b5d97070a756db79f7ff04fbb2867da7cb3bff43",
   "_src/cb/lu-companion-bar.hbs": "3f5b8b47f5f4ad500c307a3230aa9f444dbe600a",
   "_src/cb/lu-companion.css": "60541f3b36a97d0817cb07ee60ec93bd6a86d25c",
   "_src/cb/lu-companion.js": "2d3b4cfddfa88faba3b3838e7e82745733c43a62",
@@ -24,25 +24,25 @@
   "_src/patch-cb.js": "ce49d2e23d1bab87d12bb585417ab5da5e19f2f3",
   "_src/patch-cur.js": "b3acfefbc28b9781abfdbafe5ab20a82d846f998",
   "_src/patch-sc.js": "bd933dc523fb066ac3412fa73fc0939262b2618b",
-  "_src/patch-vn.js": "ca43cc67f60bc8a4c169e4e8d567568a1a67dfaf",
+  "_src/patch-vn.js": "0616d626b4464f14ffd7d97019ccdda2f2e737a3",
   "_src/sc-e2e.js": "d4c49dcb1e1f8a118eece5ed95fe32b8242f30f2",
   "_src/scan-colors.js": "4c704b2d044ec944e249cface9b883b4c487cca2",
   "_src/vn-countdown.hbs": "90a1fc2b69f7890ac14cbf89449da11d6eb7aa14",
-  "_src/vn-footer.hbs": "78efa9895028af7f127d7db464586077c0a543d3",
+  "_src/vn-footer.hbs": "4a7981e6b26cca3fefaeb0b90d34b156f835a44e",
   "assets/css/base.css": "7ffe5d93163f8f967ecdfa1f8e66d7fe4c0d6103",
   "assets/css/custom.css": "3a973e90268bd3fbeebdb586e6456ae855793b5f",
   "assets/css/lu-companion.css": "60541f3b36a97d0817cb07ee60ec93bd6a86d25c",
   "assets/css/sc-product.css": "daa101fef9fd8be4533571f1ca39d848245d9ed3",
   "assets/css/theme.css": "fa558daf1e4a5202e16133b520d71aa12b1bfa8f",
-  "assets/css/vn-chrome.css": "2a65b90279ec0e6b3c766839b3c1cd2ce1989c5d",
+  "assets/css/vn-chrome.css": "4729aa9480675b895d9f6040de16cf726b906311",
   "assets/js/check_syntax.html": "5bc410656c55583a180e74f4e373b32ab4333ce6",
   "assets/js/lu-companion.js": "40c069e2eb077da707625d26201dd45cf5c33c0f",
   "assets/js/lu-gallery.js": "266e27cd860a7f5c6a85a3b22bed123e018c5ce1",
   "assets/js/lu-pack-msg.js": "7ceca539233d17a0bd402628cbffc969577b172a",
   "assets/js/sc-product.js": "44fbc1b6a89c288ccf5c2b6747f0a75274d7ef69",
   "assets/js/theme.js": "29b6174dbd634eeb459859e550ce9c7bf1250825",
-  "config/settings_data.json": "e7bfcd06c918c97ebf3640108ea7c4fa5b65fe0e",
-  "config/settings_schema.json": "f3f904bffbc97a162f37e3f2aa7881e1d6803392",
+  "config/settings_data.json": "076de1e64c79fa187c6932753cb09e0797c3d454",
+  "config/settings_schema.json": "6ea20991c1903f11517007e6b90164f71f2ffe1d",
   "layout/theme.hbs": "8e772960ab915f6566c920901d0ca66be7a45654",
   "locales/en.json": "6c7b68d9ea4945715ca0408933d9c48af8f366ba",
   "sections/cart-drawer.hbs": "6e0355863610adfd3797c602f58d9be4f0e6a652",
@@ -52,7 +52,7 @@
   "sections/faq.schema.json": "b814b3181478e22f66b3933d402a2913852796f6",
   "sections/features.hbs": "d7945fcacdcade51c3e4e4a99ae56bab8e211ac1",
   "sections/features.schema.json": "d0f67f20a765ddfa22aca704ba1666bb5fe727a0",
-  "sections/footer.hbs": "2dfd0cfdfda79a5b8849e19ab2233b6310970e0c",
+  "sections/footer.hbs": "686b48c419c542b1d66b52483d472e8ba79c9fb0",
   "sections/guarantee.hbs": "d0e9403b05b392b20d7082ea074eb0300261115a",
   "sections/guarantee.schema.json": "bf21b938bd18bb132e5f5de12c776ba611209693",
   "sections/header.hbs": "b5d0ce92138e56c09a272cdeaedd790e8b7cf8b2",
@@ -112,7 +112,7 @@
   "templates/product.tiles.json": "c45dfdd5eb0bd56cf36f9db76100a706f7e67e74",
   "templates/product.triple-zone-bodysuit.json": "c7570587b9845b36f9d68380491b5a41711b877f",
   "templates/tracking-result.hbs": "aaec00e0520049c59be16acb073c27b57017a8e7",
-  "theme.json": "ffe40fb79a426c4562027271560a49de283da4c0"
+  "theme.json": "f74f0e2975da7b9953b823359c5859f60d5563d2"
  },
  "notes": {
   "cart-drawer": {
@@ -134,7 +134,7 @@
     "templates/index.hbs": "6fe652b0a60eb66c5fa50d2e5e6201873e6f4cda"
    },
    "flagged": null,
-   "text": "d38fec9e31c0c1eb74a35f2643811a7d09a9d500"
+   "text": "1897e118dd8d77a6102fe9089554cbf136078fcf"
   },
   "product": {
    "checked": {

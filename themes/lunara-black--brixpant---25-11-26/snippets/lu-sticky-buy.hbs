@@ -1,0 +1,145 @@
+{{!-- "Buy now" bar on every product page: sections/product.hbs and sections/tv-product.hbs (the latter through
+      _work/build-tvb.js). It never adds to cart: a click scrolls to the place where the customer picks a pack / options,
+      and the main Add to cart button there does the rest.
+      Desktop: small card at the bottom right (picture, title, price, button), shown once the main button is above the
+      screen. Phone (< 750 px, as in custom.css): only the button, full width, pinned from the start, stepping aside only
+      while the main button is on screen. The picture and the texts stay display:none there, so a phone never loads it.
+      Price: the chosen pack's total. tv-ui.js writes it into [data-sticky-price] on the Tredvik template; the script below
+      copies it from the selected Kaching pack on Lunara templates; without packs it stays the product's price.
+      theme.js also writes style.transform on <sticky-atc> (Lunara templates) under the "above the screen" condition,
+      which always agrees with the class set here. Label: Theme settings → Cart & checkout (a product page may
+      set its own): {{%}} in it becomes the discount in %, a whole number — of the chosen Kaching pack against
+      its crossed-out price (data-lu-compare-pct, written by theme.js, as Kaching's {save_compare_pct}), else of
+      the chosen variant against its compare-at price (#sf-variants-data), else product.off_pct (data-off-pct).
+      No discount or it rounds to 0: the "no discount" label. A label without the token shows as typed.
+      Template editor only: the bar shows from the start and names its settings group (Cart & checkout). --}}
+<sticky-atc class="lu-sticky-bar sticky-add-to-cart{{#if @root.__designMode}} show{{/if}}" id="stickyAddToCart" data-sticky-bar data-off-pct="{{product.off_pct}}"{{#if @root.__designMode}} data-adlux-settings-group="Cart &amp; checkout"{{/if}}><div class="lu-sticky-bar__container">{{#with (lookup product.media.gallery 0)}}<img class="lu-sticky-bar__thumb" src="{{#if thumb_url}}{{thumb_url}}{{else if poster_url}}{{poster_url}}{{else}}{{url}}{{/if}}" alt="" width="44" height="44" loading="lazy">{{/with}}<div class="lu-sticky-bar__info"><p class="lu-sticky-bar__title">{{product.title}}</p><p class="lu-sticky-bar__price" data-sticky-price>{{product.price}}</p></div><button type="button" class="lu-sticky-bar__btn" id="stickyAddToCartBtn" data-testid="sticky-buy-now"><span class="button-text" data-label="{{settings.sticky_buy_label}}" data-label-plain="{{#if settings.sticky_buy_label_plain}}{{settings.sticky_buy_label_plain}}{{else}}BUY NOW{{/if}}">{{#if settings.sticky_buy_label_plain}}{{settings.sticky_buy_label_plain}}{{else}}BUY NOW{{/if}}</span></button><input type="hidden" data-sticky-variant></div></sticky-atc>
+<script>
+(function () {
+  // The label: the merchant's text with its percent token filled in (two braces, %, two braces, matched brace
+  // by brace so this file never spells a Handlebars expression). No discount -> the "no discount" label;
+  // no token -> the text as typed. Empty -> the theme's default label.
+  var TOKEN = "[{][{] *% *[}][}]";
+  var HAS_TOKEN = new RegExp(TOKEN);
+  var EVERY_TOKEN = new RegExp(TOKEN, "g");
+  var DEFAULT_LABEL = "BUY NOW - SAVE {" + "{%}" + "}%";
+  function num(v) {
+    var n = parseFloat(String(v == null ? "" : v).replace(/[^0-9.]/g, ""));
+    return n > 0 ? n : 0;
+  }
+  function paintLabel(bar, pct) {
+    var span = bar.querySelector("[data-label-plain]");
+    if (!span) return;
+    var raw = span.getAttribute("data-label") || DEFAULT_LABEL;
+    var text = !HAS_TOKEN.test(raw) ? raw : pct > 0 ? raw.replace(EVERY_TOKEN, String(pct)) : span.getAttribute("data-label-plain") || "BUY NOW";
+    if (span.textContent !== text) span.textContent = text;
+  }
+  // Right away, before anything can show the bar: the product's own discount (product.off_pct).
+  var parsed = document.currentScript && document.currentScript.previousElementSibling;
+  if (parsed && parsed.hasAttribute("data-sticky-bar")) paintLabel(parsed, parseInt(parsed.getAttribute("data-off-pct"), 10) || 0);
+
+  function init() {
+    var bar = document.getElementById("stickyAddToCart");
+    if (!bar) return;
+    var atc = document.getElementById("addToCart") || document.querySelector(".main-product-atc");
+    var phone = window.matchMedia("(max-width:749px)");
+    // Template editor (data-adlux-settings-group is printed in design mode only): always on screen.
+    var design = bar.hasAttribute("data-adlux-settings-group");
+    var ticking = false;
+    function update() {
+      ticking = false;
+      var show = true;
+      if (atc && !design) {
+        var r = atc.getBoundingClientRect();
+        show = r.bottom < 0 || (phone.matches && r.top > window.innerHeight);
+      }
+      bar.classList.toggle("show", show);
+    }
+    function schedule() {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(update);
+    }
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule, { passive: true });
+    window.addEventListener("load", schedule);
+    update();
+
+    function visible(selector) {
+      return Array.prototype.filter.call(document.querySelectorAll(selector), function (n) {
+        return !n.closest("#QuickAdd-ms") && n.offsetParent !== null;
+      })[0];
+    }
+
+    var price = bar.querySelector("[data-sticky-price]");
+    var kaching = visible("[data-lu-kaching]");
+    var variants = null;
+    function variantList() {
+      if (variants && variants.length) return variants;
+      try { variants = JSON.parse((document.getElementById("sf-variants-data") || {}).textContent || "[]") || []; } catch (e) { variants = []; }
+      return variants;
+    }
+    function chosenVariantId() {
+      var tv = bar.querySelector("[data-sticky-variant]"); // Tredvik: tv-ui.js writes the chosen variant here
+      if (tv && tv.value) return tv.value;
+      var form = Array.prototype.filter.call(document.querySelectorAll(".product-variant-id"), function (n) {
+        return !n.closest("#QuickAdd-ms");
+      })[0]; // Lunara: theme.js keeps the product form's variant id
+      return form ? form.value : "";
+    }
+    function pct() {
+      var pack = kaching && kaching.querySelector(".kaching-bundles__bar--selected[data-lu-compare-pct]");
+      if (pack) return parseInt(pack.getAttribute("data-lu-compare-pct"), 10) || 0;
+      var id = chosenVariantId();
+      if (id) {
+        var list = variantList();
+        for (var i = 0; i < list.length; i++) {
+          if (String(list[i].id) !== String(id)) continue;
+          var now = num(list[i].price), was = num(list[i].compare_at_price);
+          return was > now ? Math.round((1 - now / was) * 100) : 0;
+        }
+      }
+      return parseInt(bar.getAttribute("data-off-pct"), 10) || 0;
+    }
+    function paint() {
+      paintLabel(bar, pct());
+    }
+    if (price && kaching) {
+      var copyPrice = function () {
+        var p = kaching.querySelector(".kaching-bundles__bar--selected [data-lu-price]");
+        var text = p ? p.textContent.trim() : "";
+        if (text) price.textContent = text;
+        paint();
+      };
+      new MutationObserver(copyPrice).observe(kaching, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["class", "data-lu-compare-pct"] });
+      copyPrice();
+    }
+    // Tredvik writes the chosen pack's price into the bar on every pick; Lunara's pickers fire change.
+    if (price && window.MutationObserver) new MutationObserver(paint).observe(price, { subtree: true, childList: true, characterData: true });
+    document.addEventListener("change", function () { setTimeout(paint, 0); });
+    window.addEventListener("load", paint);
+    paint();
+
+    var PICKERS = ["[data-lu-kaching]", "[data-cards-block]", ".b-picker", ".lu-variants", ".b-buy", "[data-ms-pdp-form]"];
+    function picker() {
+      for (var i = 0; i < PICKERS.length; i++) {
+        var found = visible(PICKERS[i]);
+        if (found) return found;
+      }
+      return atc;
+    }
+    document.getElementById("stickyAddToCartBtn").addEventListener("click", function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      e.stopImmediatePropagation();
+      var target = picker();
+      if (!target) return;
+      var hd = document.querySelector("sticky-header, .section-header, #shopify-section-header");
+      var hp = hd ? getComputedStyle(hd).position : "";
+      var off = hd && (hp === "sticky" || hp === "fixed") ? hd.offsetHeight : 0;
+      window.scrollTo({ top: Math.max(0, target.getBoundingClientRect().top + window.pageYOffset - off - 12), behavior: "smooth" });
+    }, true);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+})();
+</script>

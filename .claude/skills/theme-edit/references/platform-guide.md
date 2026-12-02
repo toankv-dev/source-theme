@@ -72,6 +72,15 @@ Discounts → create. Method: Discount code or Automatic (Automatic needs a Titl
   it → tick "Set end date" → End date + End time = now (must be after the start) → Save → Status "Expired". Or tick its
   row in the list → Delete (cannot be undone). Vesnacharm 2026-11-25: ending "5+ items, 40% off each" = 6+ units take a
   Buy X Get Y (6 = $183.96, not $165.56); at 6–8 units Buy 3 Get 1 and Buy 5 Get 2 both free 2 = a tie, either name.
+- "Past the biggest pack, every item at that pack's price per item" with Buy X Get Y gifts on top (vesnacharm bodysuit
+  $45.99, 2026-12-02: buy 3 = 5 items $137.97 = $27.594 each → buy 4 = 6 items $165.56, buy 5 = 7 items $193.16): one
+  automatic "Amount off products", Discount value Percentage = 100 × (1 − pack total / (items × price)) (137.97 / 229.95
+  = 0.6 → 40), Applies to Specific products = that store's listing of the product (sidebar store picked: the picker
+  follows it), Minimum purchase requirements "Minimum quantity of items" = pack items + 1 (6), All customers, no limit.
+  The checkout takes the biggest one discount (≤ 5 items keep Buy X Get Y, 6+ take 40 %, rounded once on all items;
+  min qty counts that product's units only, protection never). The theme reads it only with Customize → Discounts →
+  "Allow Amount off products discount" ON (Lunara Vesnacharm settings_data: off; the checkout has no switch for it), else
+  the cart shows $183.96 while the checkout charges $165.56. Checked in a preview copy: singles 2-6, packs 3 / 5, 5 + 1.
 - Same SAVE % packs on another product: give it the same compare-at / price ratio (bodysuit 119.98 / 35.99, bra 99.98 /
   29.99 → 70 / 74 / 75 %) and ADD it to the same tier discount. Never a 2nd tier discount: themes mirror only the
   newest one (nextItemTiers), so the other product's packs would show prices the checkout does not charge.
